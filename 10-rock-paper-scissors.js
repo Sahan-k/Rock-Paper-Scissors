@@ -16,14 +16,79 @@
             playGame(playerMove);
          },1000);
          isautoPlaying = true;
-
+         document.querySelector('.js-auto-play-button').innerHTML = 'Auto Playing...';
          }
          else {
             clearInterval(intervalId);
             isautoPlaying = false;
+         document.querySelector('.js-auto-play-button').innerHTML = 'Auto Play';
          }
         
       }
+
+      document.querySelector('.js-rock-button')
+         .addEventListener('click', () => {
+            playGame('rock');
+         });
+
+         document.querySelector('.js-paper-button')
+         .addEventListener('click', () => {
+            playGame('paper');
+         });
+
+         document.querySelector('.js-scissors-button')
+         .addEventListener('click', () => {
+            playGame('scissors');
+         });
+
+         document.querySelector('.js-auto-play-button')
+         .addEventListener('click', () => {
+            autoPlay();
+         });
+
+         document.querySelector('.reset-score-button')
+         .addEventListener('click', () => {
+            showResetConfirmation();
+         });
+
+
+         function resetScore() {
+         score.wins = 0;
+         score.loses = 0;
+         score.ties = 0;
+         localStorage.removeItem('score');
+         alert('Score reset');
+         updateScoreElement();
+         }
+
+         document.body.addEventListener('keydown',(event)=>{
+            if(event.key === 'Backspace'){
+               showResetConfirmation();
+            }
+         });
+
+         function showResetConfirmation() {
+            document.querySelector('.js-reset-confirmation').innerHTML =
+            `Are you sure you want to reset the score?
+            <button class="js-reset-confirm-yes">Yes</button>
+            <button class = "js-reset-confirm-no">No</button>
+            `;
+
+            document.querySelector('.js-reset-confirm-yes')
+               .addEventListener('click',() => {
+                  resetScore();
+                  hideResetConfirmation();
+               });
+
+               document.querySelector('.js-reset-confirm-no')
+                  .addEventListener('click', () => {
+                     hideResetConfirmation();
+                  });
+         }
+
+         function hideResetConfirmation() {
+            document.querySelector('.js-reset-confirmation').innerHTML = '';
+         }
 
       function playGame(playerMove) {
          const computerMove = pickComputerMove();
